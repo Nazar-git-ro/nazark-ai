@@ -1,7 +1,7 @@
 (() => {
   const API = (window.NAZARK_CONFIG?.API_BASE || '').replace(/\/$/, '');
   const $ = (id) => document.getElementById(id);
-  const state = { token: localStorage.getItem('nazark_token') || '', user: null, chats: [], activeChat: null, model: 'qwen2.5:1.5b', busy: false };
+  const state = { token: localStorage.getItem('nazark_token') || '', user: null, chats: [], activeChat: null, model: 'qwen3:4b', busy: false };
   const authView = $('auth-view'), chatView = $('chat-view'), composerWrap = $('composer-wrap'), adminView = $('admin-view');
   function show(el, yes = true) { el.classList.toggle('hidden', !yes); }
   function msg(el, text, good = false) { el.textContent = text || ''; el.style.color = good ? 'var(--green)' : 'var(--red)'; }

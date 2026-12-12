@@ -243,7 +243,7 @@ async function route(req, res) {
     db.prepare('INSERT INTO messages(id,chat_id,role,content) VALUES(?,?,?,?)').run(randomUUID(), chatId, 'user', content);
     db.prepare("UPDATE chats SET updated_at=CURRENT_TIMESTAMP, title=CASE WHEN title='Новий чат' THEN ? ELSE title END WHERE id=?").run(content.slice(0, 42), chatId);
     try {
-      const ollama = await fetch(`${OLLAMA_URL}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: model || 'qwen2.5:1.5b', messages: [...history, userMsg], stream: false }), signal: AbortSignal.timeout(180000) });
+      const ollama = await fetch(`${OLLAMA_URL}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: model || 'qwen3:4b', messages: [...history, userMsg], stream: false }), signal: AbortSignal.timeout(180000) });
       if (!ollama.ok) throw new Error(`Ollama returned ${ollama.status}`);
       const data = await ollama.json(); const answer = clean(data.message?.content, 30000);
       if (!answer) throw new Error('Модель повернула порожню відповідь.');
