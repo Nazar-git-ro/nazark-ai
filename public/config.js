@@ -1,3 +1,3 @@
 window.NAZARK_CONFIG = {
-  API_BASE: 'https://chips-barnes-spas-ensures.trycloudflare.com'
+  API_BASE: 'https://definitions-wilson-interfaces-iron.trycloudflare.com'
 };
