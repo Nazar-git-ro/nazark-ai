@@ -1,0 +1,12 @@
+{
+  "name": "nazark-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private-invitation AI chat powered by Ollama, with a GitHub Pages frontend and a self-hosted Node.js API.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "create-admin": "node server.js create-admin"
+  },
+  "engines": { "node": ">=22.13.0" }
+}

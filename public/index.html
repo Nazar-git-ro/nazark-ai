@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10111a"><meta name="description" content="Nazark AI — персональний AI-чат на базі Ollama.">
+  <title>Nazark AI</title><link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script><script src="app.js" defer></script>
+</head>
+<body>
+<div id="app" class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><span>Nazark AI</span></div>
+    <div id="side-account" class="side-account"><span class="status-dot"></span><span>Перевіряємо сервер…</span></div>
+    <button id="new-chat" class="new-chat">＋ Новий чат</button>
+    <div class="side-label">ТВОЇ ЧАТИ</div><div id="chat-list" class="chat-list"></div>
+    <div class="sidebar-bottom"><div id="side-user" class="side-user">Гість</div><button id="logout" class="quiet hidden">Вийти</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand">✦ Nazark AI</div><div class="top-status" id="top-status">Перевірка з’єднання…</div><div class="top-actions"><select id="model-select" aria-label="Модель" disabled><option>Модель</option></select><button id="profile-button" class="avatar hidden" title="Профіль">U</button></div></header>
+    <section id="auth-view" class="auth-view">
+      <div class="auth-card">
+        <div class="auth-logo">✦</div><h1>Ласкаво просимо до Nazark AI</h1><p class="muted">Твій персональний AI-асистент</p>
+        <div class="tabs"><button class="tab active" data-tab="login">Вхід</button><button class="tab" data-tab="register">Створити акаунт</button></div>
+        <form id="login-form" class="auth-form"><label>Електронна пошта або ім’я акаунта<input name="login" autocomplete="username" required placeholder="name@example.com"></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required minlength="4"></label><button class="primary" type="submit">Увійти</button></form>
+        <form id="register-form" class="auth-form hidden"><div id="invite-step"><label>Код запрошення<input name="code" required autocomplete="one-time-code" placeholder="Введи код від адміністратора"></label><button id="verify-invite" class="primary" type="button">Продовжити</button></div><div id="details-step" class="hidden"><p class="muted">Код підтверджено. Тепер заповни дані свого акаунта.</p><label>Ім’я акаунта<input name="username" minlength="3" maxlength="32" autocomplete="username" placeholder="Твоє ім’я"></label><label>Електронна пошта<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label><label>Пароль<input name="password" type="password" minlength="4" autocomplete="new-password" placeholder="Мінімум 4 символи"></label><button class="primary" type="submit">Створити акаунт</button><button id="back-to-code" class="quiet" type="button">Назад до коду</button></div></form>
+        <div id="auth-message" class="message" role="status"></div><p class="tiny muted">Реєстрація доступна лише за одноразовим кодом-запрошенням.</p>
+      </div>
+    </section>
+    <section id="chat-view" class="chat-view hidden"><div id="welcome" class="welcome"><div class="welcome-icon">✦</div><h1>Чим можу допомогти?</h1><p>Запитай про що завгодно або почни нову розмову.</p><div class="suggestions"><button class="suggestion">Поясни складну тему просто</button><button class="suggestion">Допоможи написати код</button><button class="suggestion">Запропонуй ідеї для проєкту</button></div></div><div id="messages" class="messages"></div></section>
+    <section id="composer-wrap" class="composer-wrap hidden"><div id="chat-error" class="message"></div><form id="composer" class="composer"><textarea id="prompt" rows="1" maxlength="12000" placeholder="Напиши повідомлення…" required></textarea><button id="send" class="send" type="submit" aria-label="Надіслати">↑</button></form><div class="composer-note">Nazark AI може помилятися. Перевіряй важливу інформацію.</div></section>
+    <section id="admin-view" class="admin-view hidden"><div class="admin-card"><div class="admin-heading"><div><h2>Панель адміністратора</h2><p class="muted">Керування доступом до Nazark AI</p></div><span class="admin-pill">ADMIN</span></div><div class="invite-box"><h3>Створити код запрошення</h3><p class="muted">Кожен код одноразовий і діє 7 днів.</p><button id="create-invite" class="primary">＋ Створити код</button><div id="invite-result" class="invite-result hidden"></div></div><div class="users-box"><h3>Користувачі</h3><div id="users-list" class="users-list">Завантаження…</div></div></div></section>
+  </main>
+</div>
+</body></html>
